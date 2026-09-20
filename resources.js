@@ -3,13 +3,21 @@ const portfolioResources = [
     "id": "uav-report",
     "title": "Three-motor VTOL UAV",
     "type": "Capstone report",
-    "format": "DOCX",
-    "description": "Team report covering aircraft development, integration and flight results.",
+    "format": "PDF",
+    "description": "Completed team report covering aircraft development, integration and flight results. Earlier DOCX draft also available.",
     "projects": [
       "uav"
     ],
-    "bytes": 6054497,
-    "url": "downloads/projects/uav-capstone-report.docx"
+    "bytes": 8906156,
+    "url": "downloads/projects/uav-capstone-report.pdf",
+    "editable": {
+      "url": "downloads/projects/uav-capstone-report.docx",
+      "format": "DOCX",
+      "bytes": 6054497,
+      "label": "Download DOCX draft"
+    },
+    "formats": "PDF + DOCX",
+    "readLabel": "Read final PDF"
   },
   {
     "id": "bracket-report",
@@ -39,13 +47,20 @@ const portfolioResources = [
     "id": "heat-report",
     "title": "Shell-and-tube heat exchanger",
     "type": "Team course report",
-    "format": "DOCX",
+    "format": "PDF",
     "description": "Parametric thermal design, optimization method and reported results.",
     "projects": [
       "thermal"
     ],
-    "bytes": 10553,
-    "url": "downloads/projects/heat-exchanger-report.docx"
+    "bytes": 71766,
+    "url": "downloads/projects/heat-exchanger-report.pdf",
+    "editable": {
+      "url": "downloads/projects/heat-exchanger-report.docx",
+      "format": "DOCX",
+      "bytes": 10553,
+      "label": "Download DOCX"
+    },
+    "formats": "PDF + DOCX"
   },
   {
     "id": "cfd-report",
