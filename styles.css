@@ -38,3 +38,31 @@
 .institution-link{text-decoration:underline;text-decoration-color:#b8c1c5;text-underline-offset:4px;text-decoration-thickness:1px}.institution-link:hover{text-decoration-color:currentColor}.institution-link span{font-size:.85em;margin-left:3px}
 
 .project-film{margin-top:30px;padding-top:25px;border-top:1px solid var(--line)}.project-film video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#111;border-radius:4px}.film-description{font-size:14px;color:var(--muted);line-height:1.65}.project-film .text-link{font-size:14px}
+
+.experience-detail{margin-top:18px;border-top:1px solid #cbd4d8;padding-top:12px}.experience-detail summary{cursor:pointer;color:var(--accent);font-size:14px;font-weight:600;line-height:1.6}.experience-detail summary:focus-visible{outline:3px solid var(--accent);outline-offset:5px}.experience-detail p{margin-top:14px;font-size:15px;line-height:1.75}.current-work{padding-top:0}.current-work-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}.current-work-grid article{padding:28px;background:var(--soft);border-top:3px solid var(--accent)}.current-work-grid h3{font-family:Georgia,serif;font-size:28px;font-weight:400;margin:8px 0 14px}.current-work-grid p{font-size:16px;color:var(--muted)}.current-work-grid .work-status{font-size:11px;letter-spacing:1px;color:var(--accent);font-weight:700}.current-work-grid .work-note{font-size:14px;padding-top:12px;border-top:1px solid var(--line)}@media(max-width:700px){.current-work-grid{grid-template-columns:1fr}.current-work-grid article{padding:22px}.current-work-grid h3{font-size:25px}}
+
+.internship-report-links{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:20px;font-size:14px;font-weight:600}.internship-report-links a{border-bottom:1px solid #b4bec3;padding-bottom:4px}.internship-report-links a:hover{color:var(--accent)}
+
+/* Small interaction cues, with no layout movement. */
+.button,.header-cv,#close-dialog{transition:transform 160ms ease,background-color 160ms ease,box-shadow 160ms ease,color 160ms ease}
+.project-card{transition:transform 180ms ease,border-color 180ms ease}
+.button span,.header-cv span,.text-link span,.project-card h3 span{display:inline-block;transition:transform 160ms ease}
+.text-link,.internship-report-links a,.resource-actions a,.project-resources a,.contact-links a{transition:color 160ms ease,border-color 160ms ease}
+@media(hover:hover) and (pointer:fine){
+ .button:hover{transform:translateY(-2px);box-shadow:0 4px 10px #15252c18}
+ .button:hover span{transform:translateY(2px)}
+ .header-cv:hover{transform:translateY(-1px)}
+ .header-cv:hover span,.text-link:hover span,.project-card:hover h3 span{transform:translate(2px,-2px)}
+ #close-dialog:hover{background-color:var(--soft);transform:translateY(-1px)}
+ .project-card:hover{transform:translateY(-3px);border-color:var(--accent)}
+ .internship-report-links a:hover,.resource-actions a:hover,.project-resources a:hover,.contact-links a:hover,.text-link:hover{border-color:var(--accent)}
+}
+.button:active,#close-dialog:active{transform:translateY(0) scale(.985);box-shadow:none}
+.project-card:active{transform:translateY(-1px) scale(.995)}
+@media(prefers-reduced-motion:reduce){.button,.header-cv,#close-dialog,.project-card,.button span,.header-cv span,.text-link span,.project-card h3 span,.text-link,.internship-report-links a,.resource-actions a,.project-resources a,.contact-links a{transition:none!important}.button:hover,.button:active,.header-cv:hover,#close-dialog:hover,#close-dialog:active,.project-card:hover,.project-card:active,.button:hover span,.header-cv:hover span,.text-link:hover span,.project-card:hover h3 span,.project-card:hover .project-image img{transform:none!important}}
+
+.experience-title-button{appearance:none;border:0;background:none;padding:0;font:inherit;font-weight:inherit;text-align:left;cursor:pointer;line-height:inherit;color:inherit;transition:color 160ms ease}.experience-title-button span{display:inline-block;font-size:.8em;transition:transform 160ms ease}.experience-title-button:hover{color:var(--accent)}@media(hover:hover) and (pointer:fine){.experience-title-button:hover span{transform:translate(2px,-2px)}}@media(prefers-reduced-motion:reduce){.experience-title-button,.experience-title-button span{transition:none}.experience-title-button:hover span{transform:none}}
+
+.coursework-hint{font-size:.8rem;color:var(--muted,#52646c);margin:.35rem 0 1rem}.coursework-list{list-style:none;padding:0;margin:1.5rem 0}.coursework-list li{display:flex;align-items:baseline;justify-content:space-between;gap:1.5rem;padding:1rem 0;border-bottom:1px solid #d5dfe2}.coursework-list strong{flex-shrink:0;color:#ad3c20;font-size:1.15rem}.coursework-list li span{line-height:1.5}
+
+.course-name{font-weight:600}.course-description{font-size:.94rem;line-height:1.65;color:#52646c;margin:.45rem 0 0;max-width:65ch}.coursework-list li>div{min-width:0}

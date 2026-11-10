@@ -19,5 +19,19 @@ function projectDownloads(key){const files=portfolioResources.filter(r=>r.projec
 const library=document.getElementById('resource-list');
 if(library)library.innerHTML=portfolioResources.map(r=>`<article class="resource-row"><div><p class="resource-type">${r.type} · ${r.formats||r.format} · ${r.bytes>=1048576?(r.bytes/1048576).toFixed(1)+' MB':Math.ceil(r.bytes/1024)+' KB'}</p><h3>${r.title}</h3><p>${r.description}</p></div><nav class="resource-actions" aria-label="${r.title} files">${resourceLinks(r)}</nav></article>`).join('');
 const dialog=document.getElementById('project-dialog');let opener;
-document.querySelectorAll('[data-project]').forEach(button=>button.addEventListener('click',()=>{const p=projects[button.dataset.project];opener=button;document.getElementById('dialog-content').innerHTML=`<article class="dialog-body"><p class="eyebrow">${p.category}</p><h2 id="dialog-title">${p.title}</h2><p class="dialog-lead">${p.lead}</p>${p.image?`<figure class="dialog-image"><img src="assets/${p.image}" alt="${p.alt}"></figure>`:''}<div class="detail-columns"><section><h3>My contribution</h3><p>${p.role}</p></section><section><h3>Engineering approach</h3><p>${p.method}</p></section></div><section class="detail-result"><h3>Results & findings</h3><p>${p.result}</p><p class="detail-note">${p.note}</p></section>${projectFilm(button.dataset.project)}${projectGallery(button.dataset.project)}${projectDownloads(button.dataset.project)}<a class="text-link" href="downloads/Islam_Muradov_Portfolio.pdf" target="_blank" rel="noopener">View the portfolio PDF ↗</a></article>`;dialog.showModal();dialog.scrollTop=0;document.body.classList.add('body-modal');}));
+document.querySelectorAll('[data-project]').forEach(button=>button.addEventListener('click',()=>{const p=projects[button.dataset.project];document.querySelector('.dialog-top > span').textContent='PROJECT DETAILS';opener=button;document.getElementById('dialog-content').innerHTML=`<article class="dialog-body"><p class="eyebrow">${p.category}</p><h2 id="dialog-title">${p.title}</h2><p class="dialog-lead">${p.lead}</p>${p.image?`<figure class="dialog-image"><img src="assets/${p.image}" alt="${p.alt}"></figure>`:''}<div class="detail-columns"><section><h3>My contribution</h3><p>${p.role}</p></section><section><h3>Engineering approach</h3><p>${p.method}</p></section></div><section class="detail-result"><h3>Results & findings</h3><p>${p.result}</p><p class="detail-note">${p.note}</p></section>${projectFilm(button.dataset.project)}${projectGallery(button.dataset.project)}${projectDownloads(button.dataset.project)}<a class="text-link" href="downloads/Islam_Muradov_Portfolio.pdf" target="_blank" rel="noopener">View the portfolio PDF ↗</a></article>`;dialog.showModal();dialog.scrollTop=0;document.body.classList.add('body-modal');}));
 document.getElementById('close-dialog').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});dialog.addEventListener('close',()=>{dialog.querySelectorAll('video').forEach(video=>video.pause());document.body.classList.remove('body-modal');opener?.focus();});
+
+document.querySelectorAll('[data-experience]').forEach(button=>button.addEventListener('click',()=>{
+ opener=button;
+ document.querySelector('.dialog-top > span').textContent='EXPERIENCE DETAILS';
+ document.getElementById('dialog-content').replaceChildren(document.getElementById('refinery-details').content.cloneNode(true));
+ dialog.showModal();dialog.scrollTop=0;document.body.classList.add('body-modal');
+}));
+
+document.querySelectorAll('[data-education]').forEach(button=>button.addEventListener('click',()=>{
+ opener=button;
+ document.querySelector('.dialog-top > span').textContent='EDUCATION DETAILS';
+ document.getElementById('dialog-content').replaceChildren(document.getElementById(button.dataset.education+'-coursework').content.cloneNode(true));
+ dialog.showModal();dialog.scrollTop=0;document.body.classList.add('body-modal');
+}));
