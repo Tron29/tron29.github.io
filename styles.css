@@ -85,6 +85,11 @@ h3{font-size:clamp(23px,1.76vw,32px);line-height:1.2}
 .experience-layout,.skills,.detail-columns,.project-gallery-grid,#about .section-heading{display:grid;gap:32px;grid-template-columns:1fr 1fr}
 .experience-layout{grid-template-columns:1fr 1.75fr}
 .experience-heading{align-self:start;align-items:flex-start;flex-direction:column}
+.experience-photo{width:100%;max-width:460px}
+.experience-photo a{display:block}
+.experience-photo img{width:100%;border-radius:10px}
+.education-section .experience-photo img{aspect-ratio:1;object-fit:cover;object-position:center 38%}
+.experience-photo figcaption{font-size:14px}
 .field-photos{display:grid;grid-template-columns:9fr 16fr;gap:0 10px;margin-top:22px;max-width:740px}
 .field-photos a{min-width:0}
 .field-photos img{width:100%;height:auto;border-radius:10px}
