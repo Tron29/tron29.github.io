@@ -85,6 +85,14 @@ h3{font-size:clamp(23px,1.76vw,32px);line-height:1.2}
 .experience-layout,.skills,.detail-columns,.project-gallery-grid,#about .section-heading{display:grid;gap:32px;grid-template-columns:1fr 1fr}
 .experience-layout{grid-template-columns:1fr 1.75fr}
 .experience-heading{align-self:start;align-items:flex-start;flex-direction:column}
+.field-photos{display:grid;grid-template-columns:9fr 16fr;gap:0 10px;margin-top:22px;max-width:740px}
+.field-photos a{min-width:0}
+.field-photos img{width:100%;height:auto;border-radius:10px}
+.field-photos figcaption{grid-column:1/-1;font-size:14px}
+@media(max-width:600px){
+ .field-photos{grid-template-columns:1fr;gap:10px}
+ .field-photos figcaption{margin-top:0}
+}
 .timeline article+article,.resource-row,.project-resources>div,.coursework-list li{border-top:1px solid var(--line)}
 .timeline article+article{margin-top:34px;padding-top:34px}
 .timeline-date{margin-bottom:8px}
