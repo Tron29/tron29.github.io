@@ -31,3 +31,37 @@ function landscape(target,mini){
 }
 landscape(document.querySelector('.art'),false);
 landscape(document.querySelector('.field'),true);
+
+const viewer = document.querySelector('#photo-viewer');
+const photos = [...document.querySelectorAll('.orientation-photos a')];
+const [previous, next, closeViewer] = viewer.querySelectorAll('button');
+const fullPhoto = viewer.querySelector('img');
+let currentPhoto = 0;
+
+function showPhoto(index) {
+  currentPhoto = (index + photos.length) % photos.length;
+  const photo = photos[currentPhoto];
+  fullPhoto.src = photo.href;
+  fullPhoto.alt = photo.querySelector('img').alt;
+  viewer.querySelector('span').textContent = `${currentPhoto + 1} of ${photos.length}`;
+}
+
+photos.forEach((photo, index) => {
+  photo.setAttribute('aria-haspopup', 'dialog');
+  photo.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    showPhoto(index);
+    viewer.showModal();
+  });
+});
+previous.onclick = () => showPhoto(currentPhoto - 1);
+next.onclick = () => showPhoto(currentPhoto + 1);
+closeViewer.onclick = () => viewer.close();
+viewer.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft') showPhoto(currentPhoto - 1);
+  if (event.key === 'ArrowRight') showPhoto(currentPhoto + 1);
+});
+viewer.addEventListener('click', event => {
+  if (event.target === viewer) viewer.close();
+});
