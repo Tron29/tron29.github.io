@@ -1,10 +1,16 @@
 [data-gallery] a{cursor:zoom-in}
 #photo-viewer{padding:0;border:0;border-radius:10px;background:var(--pine,var(--ink));color:var(--paper);width:fit-content;max-width:94vw;max-height:95dvh}
 #photo-viewer::backdrop{background:#06161ee6}
+#photo-viewer [hidden]{display:none}
+#photo-viewer .photo-frame{display:grid;place-items:center;align-content:center;overflow:auto}
+#photo-viewer .photo-frame p{max-width:min(40ch,90vw);padding:16px;text-align:center}
+#photo-viewer .photo-frame p:empty{display:none}
+#photo-viewer .photo-frame button{border:1px solid currentColor;margin-bottom:12px}
 #photo-viewer img{display:block;max-width:94vw;max-height:calc(95dvh - 64px);margin:auto}
-#photo-viewer div{display:flex;align-items:center;gap:8px;padding:10px;font-size:15px}
+#photo-viewer div{display:flex;align-items:center;gap:8px;padding:10px;min-width:min(280px,94vw);font-size:15px}
+#photo-viewer [aria-live]{min-width:6ch;text-align:center;font-variant-numeric:tabular-nums}
 #photo-viewer button{min-width:44px;height:44px;border-radius:6px;padding:0 10px;text-align:center}
 #photo-viewer button[aria-label]{font-size:24px}
-#photo-viewer button:last-child{margin-left:auto}
+#photo-viewer div button:last-child{margin-left:auto}
 #photo-viewer button:hover{background:#ffffff24;color:white}
 body:has(#photo-viewer[open]){overflow:hidden}

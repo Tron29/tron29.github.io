@@ -1,13 +1,29 @@
-const nav=document.querySelector('#nav'), menu=document.querySelector('#menu');
-function setMenu(open){
-  menu.setAttribute('aria-expanded',String(open));
-  nav.classList.toggle('open',open);
+const nav = document.querySelector('#nav');
+const menu = document.querySelector('#menu');
+const mobile = matchMedia('(max-width: 920px)');
+
+function setMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  nav.classList.toggle('open', open);
+  if (open) nav.querySelector('a').focus();
 }
-menu.onclick=()=>setMenu(!nav.classList.contains('open'));
-document.addEventListener('click',e=>{if(!menu.contains(e.target))setMenu(false)});
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);menu.focus()}
+
+menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) setMenu(false);
 });
+document.addEventListener('focusin', event => {
+  if (!nav.contains(event.target) && event.target !== menu) setMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    setMenu(false);
+    menu.focus();
+  }
+});
+mobile.addEventListener('change', () => setMenu(false));
+menu.closest('.bar').classList.add('enhanced');
+
 // Each contour follows its own cubic path, with closer rows at the horizon.
 function landscape(target,mini){
  const id=mini?'small':'big';
@@ -26,8 +42,9 @@ function landscape(target,mini){
  hill('M-100 430C255 568 432 278 685 350S828 441 1000 359','#196b55','#98c997',43,2,4,1.45);
  hill('M-100 546C162 372 271 395 448 467S733 495 1000 275','#0e503f','#98c99a',42,2.1,4.8,1.35);
  hill('M-100 646C261 339 430 728 763 471Q862 389 1000 408','#073d34','#439373',34,4,5,1.25);
- target.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 660" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="'+id+'sun" x2="0" y2="1"><stop stop-color="#ffdfa0"/><stop offset="1" stop-color="#e5b865"/></linearGradient></defs><circle cx="636" cy="230" r="129" fill="url(#'+id+'sun)"/>'+body+
+ target.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 660" preserveAspectRatio="xMidY'+(mini?'Min':'Mid')+' slice" aria-hidden="true"><defs><linearGradient id="'+id+'sun" x2="0" y2="1"><stop stop-color="#ffdfa0"/><stop offset="1" stop-color="#e5b865"/></linearGradient></defs><circle cx="636" cy="230" r="129" fill="url(#'+id+'sun)"/>'+body+
  '<path d="M143 399C399 355 168 157 546 139" stroke="#fffbd9" stroke-width="1.7" fill="none" stroke-dasharray="6 7"/><g transform="translate(550 139) rotate(83)" fill="#fffce5"><path d="M0-45Q7-44 7-17L79 0V7L7 3 3 47 24 55V60L0 56-24 60V55L-3 47-7 3-79 7V0L-7-17Q-7-44 0-45"/><path d="M-38-16h5V8h-5zm71 0h5V8h-5z"/><path stroke="#fffce5" stroke-width="2.5" d="M-49-16h27m44 0h27M-12 46h24"/></g></svg>';
 }
 landscape(document.querySelector('.art'),false);
-landscape(document.querySelector('.field'),true);
+const emptyField = document.querySelector('.field:empty');
+if (emptyField) landscape(emptyField,true);

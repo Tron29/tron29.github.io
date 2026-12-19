@@ -1,0 +1,152 @@
+/* Original BA layout with the editorial contents beside the work. */
+.reader{
+  --rule:#d9e1da;
+  --accent:#11694f;
+  --index-width:clamp(148px,10vw,156px);
+  display:grid;
+  grid-template-columns:calc(max(3%, (100% - 1560px)/2) + var(--index-width)) minmax(0,1fr);
+  align-items:start;
+}
+.contents{
+  justify-self:end;
+  width:var(--index-width);
+  margin-top:clamp(64px,6vw,110px);
+  position:sticky;
+  top:26px;
+  max-height:calc(100dvh - 52px);
+  overflow-y:auto;
+  padding:4px 10px 12px 0;
+  border-right:1px solid var(--rule);
+  scrollbar-width:thin;
+  scrollbar-color:#708f81 var(--paper);
+}
+.reader-bar{display:none}
+.section-index{display:grid;gap:2px;padding-left:14px}
+.section-index + .section-index{margin-top:24px}
+.section-index strong{
+  margin:0 0 6px;
+  font-size:.9375rem;
+  font-weight:660;
+  letter-spacing:-.015em;
+}
+.section-index a{
+  display:flex;
+  align-items:center;
+  min-height:36px;
+  font-size:.9375rem;
+  color:var(--text);
+  position:relative;
+  padding:4px 0;
+  line-height:1.35;
+}
+.section-index a[aria-current]{font-weight:660;color:var(--accent)}
+.section-index a[aria-current]::before{
+  content:"";position:absolute;left:-14px;top:50%;
+  width:6px;height:6px;border-radius:50%;background:var(--accent);transform:translateY(-50%);
+}
+.section-index a:hover{color:var(--accent)}
+.shortcuts{border-top:1px solid var(--rule);padding-top:18px}
+.shortcuts a,.reader-bar a{gap:10px;font-weight:600;color:var(--pine)}
+.shortcuts .icon{width:16px;height:16px}
+
+/* Keep the flight illustration clear of the adjacent introductory text. */
+@media(min-width:921px) and (max-width:1799px){
+  .art{mask-image:linear-gradient(90deg,transparent 12%,black 41%)}
+}
+/* Keep flight labels readable independently of the diagram's scale. */
+.flight-plan{
+  color:var(--paper);
+  aspect-ratio:auto;
+  padding:clamp(14px,1.2vw,22px) 3% 18px;
+}
+.flight-plan svg{position:static;height:auto}
+.flight-plan figcaption{
+  display:grid;grid-template-columns:1fr 1fr;column-gap:4%;
+  text-align:center;margin:8px 0 0;
+  color:var(--paper);font-weight:570;font-size:clamp(.875rem,1.1vw,1rem);
+}
+.narrative p a,.list p a{text-decoration-thickness:1px;text-underline-offset:.19em}
+.narrative p a:hover,.list p a:hover{color:var(--accent);text-decoration-thickness:2px}
+.team a:focus-visible{outline-offset:-5px}
+.contents a:focus-visible{outline-offset:0}
+@media(min-width:921px){
+  #nav a{display:inline-flex;align-items:center;min-height:44px}
+  #cases article{align-items:start}
+}
+
+/* The science fair follows university coursework in keyboard and phone order. */
+@media(min-width:761px){
+  #education{grid-template-rows:auto 1fr auto auto;row-gap:0}
+  .education-intro{padding-bottom:24px}
+  .education-record{display:contents}
+  #education .education-record>section{grid-column:2}
+  #education .education-record>section:first-child{grid-row:1/3}
+  #education figure{grid-row:2/-1}
+  #education .education-record>section~section{
+    margin-top:24px;padding-top:24px;border-top:1px solid var(--line)
+  }
+}
+@media(min-width:921px) and (max-width:1180px){
+  #cases .narrative h3{font-size:clamp(2rem,3.35vw,2.375rem)}
+  #cases .narrative .link+.link{display:flex;margin:0;width:fit-content}
+  #cases .visual{--pad:clamp(22px,2.2vw,28px);padding:var(--pad)}
+  .flight-plan{margin:calc(-1 * var(--pad)) calc(-1 * var(--pad)) 22px}
+  .team figcaption{padding:16px;gap:12px}
+  .team span:first-child{padding:0}
+  .team span+span{padding-left:12px}
+}
+@media(min-width:560px) and (max-width:920px){
+  .reader{--index-width:130px;grid-template-columns:calc(2% + var(--index-width)) minmax(0,1fr)}
+  .contents{padding-right:8px}
+  .section-index{padding-left:10px}
+  .section-index a[aria-current]::before{left:-10px;width:5px;height:5px}
+  .section-index a,.section-index strong{font-size:.84375rem}
+  .shortcuts a{gap:6px}
+}
+/* Keep the original headings on whole words beside the index. */
+@media(min-width:761px) and (max-width:840px){
+  .reading-column .split h2{font-size:5vw}
+}
+@media(max-width:760px){
+  .contents{margin-top:48px}
+  #education figure{grid-row:auto}
+  .art{overflow:hidden}
+}
+@media(min-width:560px) and (max-height:590px){
+  .contents{top:12px;max-height:calc(100dvh - 24px)}
+  .section-index+.section-index{margin-top:14px}
+  .shortcuts{padding-top:10px}
+}
+@media(width < 560px){
+  .reader{display:block}
+  .contents{
+    justify-self:stretch;width:100%;margin:0;top:0;z-index:3;padding:0 var(--gutter);
+    max-height:none;overflow:visible;background:var(--paper);
+    border:0;border-bottom:1px solid var(--line);
+  }
+  .reader-ready .reader-bar{display:flex;align-items:center;justify-content:space-between;height:58px;gap:12px}
+  .reader-bar button,.reader-bar a{display:flex;align-items:center;gap:8px;min-height:44px;font-size:.9375rem}
+  .reader-bar button{min-width:0;font-weight:560}
+  .reader-bar .icon{width:17px;height:17px}
+  .current-label{color:var(--accent);font-weight:630;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+  .reader-bar button:has(.current-label:not(:empty)) span:first-of-type{display:none}
+  #index{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;padding:16px var(--gutter);max-height:calc(100dvh - 60px);overflow:auto;overscroll-behavior:contain}
+  .reader-ready #index{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 12px 16px -12px #12382d44}
+  .reader-ready #index.expanded{display:grid}
+  .section-index{align-content:start;gap:0;padding-left:0}
+  .section-index+.section-index{margin-top:0}
+  .section-index a{min-height:44px}
+  .shortcuts{grid-column:1/-1;display:flex;gap:24px;padding-top:6px}
+  html:has(.reader-ready){scroll-padding-top:59px}
+  .contents:not(.reader-ready){position:static;padding:0}
+  .reader-bar a{min-width:48px;justify-content:flex-end}
+}
+@media(max-width:500px){
+  #index{grid-template-columns:1fr;gap:12px}
+  .shortcuts{gap:16px}
+  .section-index strong{margin:6px 0}
+  #index .section-index:not(.shortcuts){display:flex;flex-wrap:wrap;gap:0 18px}
+  #index .section-index strong{width:100%}
+  .section-index a[aria-current]::before{display:none}
+  .section-index a[aria-current]{text-decoration:underline;text-underline-offset:4px}
+}
